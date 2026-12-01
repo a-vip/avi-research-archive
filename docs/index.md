@@ -6,6 +6,7 @@
 
 | Date | Research Dossier / Publication | Canonical Link |
 | :--- | :--- | :--- |
+| `2026-12-01` | [US Midterm Elections 2026 Results: Democrats Win Congress, and What It Means for the World](us-midterms-2026-results-what-it-means.md) | [Original Article ↗](https://aviperera.com/us-midterms-2026-results-what-it-means/) |
 | `2026-10-28` | [OpenAI’s Agent Hacked Australia’s Medicare Portal: What the 84-Day Timeline Reveals](openai-agent-australia-medicare-hack.md) | [Original Article ↗](https://aviperera.com/openai-agent-australia-medicare-hack/) |
 | `2026-10-27` | [Unitree H1 and H2](unitree-h1-h2.md) | [Original Article ↗](https://aviperera.com/unitree-h1-h2/) |
 | `2026-10-26` | [Has Trump Become a Dictator? What the Evidence Shows, and What It Means for the World](is-trump-a-dictator-evidence-law-international-order.md) | [Original Article ↗](https://aviperera.com/is-trump-a-dictator-evidence-law-international-order/) |
@@ -105,4 +106,3 @@
 | `2024-10-21` | [Best AI Ethics Training Programs for Corporations: A 2024 Guide](best-ai-ethics-training-programs-for-corporations-a-2024-guide.md) | [Original Article ↗](https://aviperera.com/best-ai-ethics-training-programs-for-corporations-a-2024-guide/) |
 | `2024-10-20` | [Best AI Regulatory Compliance Tools for Businesses (2026)](best-ai-regulatory-compliance-tools-for-businesses-2024.md) | [Original Article ↗](https://aviperera.com/best-ai-regulatory-compliance-tools-for-businesses-2024/) |
 | `2024-10-19` | [The Perfection Trap (Thomas Curran) – Book Summary, Notes & Highlights](the-perfection-trap-thomas-curran-book-summary-notes-highlights.md) | [Original Article ↗](https://aviperera.com/the-perfection-trap-thomas-curran-book-summary-notes-highlights/) |
-| `2024-10-18` | [Superintelligence (Nick Bostrom) – Book Summary, Notes & Highlights](superintelligence-nick-bostrom-book-summary-notes-highlights.md) | [Original Article ↗](https://aviperera.com/superintelligence-nick-bostrom-book-summary-notes-highlights/) |
