@@ -6,6 +6,7 @@
 
 | Date | Research Dossier / Publication | Canonical Link |
 | :--- | :--- | :--- |
+| `2026-12-03` | [Shahed Drone (Shahed 136 / Geran 2)](shahed-136-geran-2.md) | [Original Article ↗](https://aviperera.com/shahed-136-geran-2/) |
 | `2026-12-02` | [CCW Review Conference 2026 Outcome: States Agree to “Elaborate” an Autonomous Weapons Instrument, Not Negotiate One](ccw-review-conference-2026.md) | [Original Article ↗](https://aviperera.com/ccw-review-conference-2026/) |
 | `2026-12-01` | [US Midterm Elections 2026 Results: Democrats Win Congress, and What It Means for the World](us-midterms-2026-results-what-it-means.md) | [Original Article ↗](https://aviperera.com/us-midterms-2026-results-what-it-means/) |
 | `2026-10-28` | [OpenAI’s Agent Hacked Australia’s Medicare Portal: What the 84-Day Timeline Reveals](openai-agent-australia-medicare-hack.md) | [Original Article ↗](https://aviperera.com/openai-agent-australia-medicare-hack/) |
@@ -105,4 +106,3 @@
 | `2024-10-23` | [The Impact of AI on Employment: Navigating the Shifting Job Landscape](the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024.md) | [Original Article ↗](https://aviperera.com/the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024/) |
 | `2024-10-22` | [Implementing Ethical AI in Small Businesses: A Practical Guide (2024)](implementing-ethical-ai-in-small-businesses-a-practical-guide-2024.md) | [Original Article ↗](https://aviperera.com/implementing-ethical-ai-in-small-businesses-a-practical-guide-2024/) |
 | `2024-10-21` | [Best AI Ethics Training Programs for Corporations: A 2024 Guide](best-ai-ethics-training-programs-for-corporations-a-2024-guide.md) | [Original Article ↗](https://aviperera.com/best-ai-ethics-training-programs-for-corporations-a-2024-guide/) |
-| `2024-10-20` | [Best AI Regulatory Compliance Tools for Businesses (2026)](best-ai-regulatory-compliance-tools-for-businesses-2024.md) | [Original Article ↗](https://aviperera.com/best-ai-regulatory-compliance-tools-for-businesses-2024/) |
