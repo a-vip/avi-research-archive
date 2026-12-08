@@ -6,6 +6,7 @@
 
 | Date | Research Dossier / Publication | Canonical Link |
 | :--- | :--- | :--- |
+| `2026-12-08` | [The First Review Conference of the TPNW (2026): Outcomes, AI–Nuclear Risks, and the Architecture of Nuclear Justice](tpnw-first-review-conference-2026-analysis.md) | [Original Article ↗](https://aviperera.com/tpnw-first-review-conference-2026-analysis/) |
 | `2026-12-04` | [Be Ready: Britain Is Preparing for War and Telling Households It Is About Storms](be-ready-britain-preparing-for-war-storms.md) | [Original Article ↗](https://aviperera.com/be-ready-britain-preparing-for-war-storms/) |
 | `2026-12-03` | [Shahed Drone (Shahed 136 / Geran 2)](shahed-136-geran-2.md) | [Original Article ↗](https://aviperera.com/shahed-136-geran-2/) |
 | `2026-12-02` | [CCW Review Conference 2026 Outcome: States Agree to “Elaborate” an Autonomous Weapons Instrument, Not Negotiate One](ccw-review-conference-2026.md) | [Original Article ↗](https://aviperera.com/ccw-review-conference-2026/) |
@@ -105,4 +106,3 @@
 | `2024-10-25` | [AI and Copyright: Navigating Intellectual Property in the Age of Machine Creativity](ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity.md) | [Original Article ↗](https://aviperera.com/ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity/) |
 | `2024-10-24` | [Ethical AI in Recruitment: Ensuring Fair Hiring Practices](ethical-ai-in-recruitment-ensuring-fair-hiring-practices.md) | [Original Article ↗](https://aviperera.com/ethical-ai-in-recruitment-ensuring-fair-hiring-practices/) |
 | `2024-10-23` | [The Impact of AI on Employment: Navigating the Shifting Job Landscape](the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024.md) | [Original Article ↗](https://aviperera.com/the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024/) |
-| `2024-10-22` | [Implementing Ethical AI in Small Businesses: A Practical Guide (2024)](implementing-ethical-ai-in-small-businesses-a-practical-guide-2024.md) | [Original Article ↗](https://aviperera.com/implementing-ethical-ai-in-small-businesses-a-practical-guide-2024/) |
