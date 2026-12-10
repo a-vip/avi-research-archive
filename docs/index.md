@@ -6,6 +6,8 @@
 
 | Date | Research Dossier / Publication | Canonical Link |
 | :--- | :--- | :--- |
+| `2026-12-10` | [Boston Dynamics LS3 AlphaDog](boston-dynamics-ls3-alphadog.md) | [Original Article ↗](https://aviperera.com/boston-dynamics-ls3-alphadog/) |
+| `2026-12-09` | [Google Antigravity Review: A Daily User’s Verdict on the Agent-First IDE, 2.0 and the CLI](google-antigravity-review.md) | [Original Article ↗](https://aviperera.com/google-antigravity-review/) |
 | `2026-12-08` | [The First Review Conference of the TPNW (2026): Outcomes, AI–Nuclear Risks, and the Architecture of Nuclear Justice](tpnw-first-review-conference-2026-analysis.md) | [Original Article ↗](https://aviperera.com/tpnw-first-review-conference-2026-analysis/) |
 | `2026-12-04` | [Be Ready: Britain Is Preparing for War and Telling Households It Is About Storms](be-ready-britain-preparing-for-war-storms.md) | [Original Article ↗](https://aviperera.com/be-ready-britain-preparing-for-war-storms/) |
 | `2026-12-03` | [Shahed Drone (Shahed 136 / Geran 2)](shahed-136-geran-2.md) | [Original Article ↗](https://aviperera.com/shahed-136-geran-2/) |
@@ -104,5 +106,3 @@
 | `2024-10-27` | [AI in Healthcare: Balancing Innovation and Patient Rights](ai-in-healthcare-balancing-innovation-and-patient-rights.md) | [Original Article ↗](https://aviperera.com/ai-in-healthcare-balancing-innovation-and-patient-rights/) |
 | `2024-10-26` | [The Role of Ethics Review Boards in AI Research and Development](the-role-of-ethics-review-boards-in-ai-research-and-development.md) | [Original Article ↗](https://aviperera.com/the-role-of-ethics-review-boards-in-ai-research-and-development/) |
 | `2024-10-25` | [AI and Copyright: Navigating Intellectual Property in the Age of Machine Creativity](ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity.md) | [Original Article ↗](https://aviperera.com/ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity/) |
-| `2024-10-24` | [Ethical AI in Recruitment: Ensuring Fair Hiring Practices](ethical-ai-in-recruitment-ensuring-fair-hiring-practices.md) | [Original Article ↗](https://aviperera.com/ethical-ai-in-recruitment-ensuring-fair-hiring-practices/) |
-| `2024-10-23` | [The Impact of AI on Employment: Navigating the Shifting Job Landscape](the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024.md) | [Original Article ↗](https://aviperera.com/the-impact-of-ai-on-employment-navigating-the-shifting-job-landscape-in-2024/) |
