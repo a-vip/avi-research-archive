@@ -6,6 +6,7 @@
 
 | Date | Research Dossier / Publication | Canonical Link |
 | :--- | :--- | :--- |
+| `2026-12-11` | [IDF Gospel (Habsora)](gospel-habsora.md) | [Original Article ↗](https://aviperera.com/gospel-habsora/) |
 | `2026-12-10` | [Boston Dynamics LS3 AlphaDog](boston-dynamics-ls3-alphadog.md) | [Original Article ↗](https://aviperera.com/boston-dynamics-ls3-alphadog/) |
 | `2026-12-09` | [Google Antigravity Review: A Daily User’s Verdict on the Agent-First IDE, 2.0 and the CLI](google-antigravity-review.md) | [Original Article ↗](https://aviperera.com/google-antigravity-review/) |
 | `2026-12-08` | [The First Review Conference of the TPNW (2026): Outcomes, AI–Nuclear Risks, and the Architecture of Nuclear Justice](tpnw-first-review-conference-2026-analysis.md) | [Original Article ↗](https://aviperera.com/tpnw-first-review-conference-2026-analysis/) |
@@ -105,4 +106,3 @@
 | `2024-10-28` | [Top 5 AI Ethics Courses for Professionals](top-5-ai-ethics-courses-for-professionals.md) | [Original Article ↗](https://aviperera.com/top-5-ai-ethics-courses-for-professionals/) |
 | `2024-10-27` | [AI in Healthcare: Balancing Innovation and Patient Rights](ai-in-healthcare-balancing-innovation-and-patient-rights.md) | [Original Article ↗](https://aviperera.com/ai-in-healthcare-balancing-innovation-and-patient-rights/) |
 | `2024-10-26` | [The Role of Ethics Review Boards in AI Research and Development](the-role-of-ethics-review-boards-in-ai-research-and-development.md) | [Original Article ↗](https://aviperera.com/the-role-of-ethics-review-boards-in-ai-research-and-development/) |
-| `2024-10-25` | [AI and Copyright: Navigating Intellectual Property in the Age of Machine Creativity](ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity.md) | [Original Article ↗](https://aviperera.com/ai-and-copyright-navigating-intellectual-property-in-the-age-of-machine-creativity/) |
