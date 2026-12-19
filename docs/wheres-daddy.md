@@ -19,7 +19,7 @@ source: "https://aviperera.com"
 
 **Where’s Daddy?** is an automated geospatial tracking and strike-timing artificial intelligence decision-support system developed by the Israel Defense Forces (IDF) Military Intelligence Directorate (*Aman*) and deployed alongside the [Lavender](https://aviperera.com/lavender/) human-profiling programme during the Gaza assault. Rather than generating target lists or mapping physical structures independently, Where’s Daddy? links individuals flagged as suspected militants to their private family residences, monitoring cellular metadata and intercepted calls to alert military commanders the exact moment a target walks through their front door.**
 
-First exposed in April 2024 by *+972 Magazine* and *Local Call* and corroborated by 24 Israeli military insiders in the award-winning December 2026 *Guardian* documentary *NAZA*, the system completes the operational triad of Israel’s automated war machine alongside [Gospel (Habsora)](https://aviperera.com/systems-database/gospel-habsora/) and [Lavender](https://aviperera.com/lavender/). By deliberately shifting lethal airstrikes away from active military engagements and into crowded family homes at night using unguided heavy munitions, Where’s Daddy? turns domestic life into an algorithmic kill box. Its deployment executes a direct structural inversion of International Humanitarian Law precautions, driving mass familicide, algorithmic domicide, war crimes, and genocidal destruction across Gaza.
+First exposed in April 2024 by *+972 Magazine* and *Local Call* and corroborated by 24 Israeli military insiders in the award-winning December 2026 *Guardian* documentary *NAZA*, the system completes the operational triad of Israel’s automated war machine alongside [Gospel (Habsora)](https://aviperera.com/gospel-habsora/) and [Lavender](https://aviperera.com/lavender/). By deliberately shifting lethal airstrikes away from active military engagements and into crowded family homes at night using unguided heavy munitions, Where’s Daddy? turns domestic life into an algorithmic kill box. Its deployment executes a direct structural inversion of International Humanitarian Law precautions, driving mass familicide, algorithmic domicide, war crimes, and genocidal destruction across Gaza.
 
 ## I. System Specifications & Intelligence Background
 
@@ -85,7 +85,7 @@ First exposed in April 2024 by *+972 Magazine* and *Local Call* and corroborated
 
 ## II. Autonomy & The Automated Home Trap
 
-While [Gospel (Habsora)](https://aviperera.com/systems-database/gospel-habsora/) automates structural target production and [Lavender](https://aviperera.com/lavender/) automates human kill-list generation, Where’s Daddy? governs the decisive operational questions of **when and where** lethal force is unleashed. Tracking an individual fighter moving through active combat areas requires scarce persistent drone coverage, real-time human intelligence analysts, and costly precision-guided munitions. To eliminate that friction, IDF intelligence officers engineered Where’s Daddy? to monitor flagged individuals automatically until their cellular signals or family calls converged on their registered private residence, overwhelmingly at night when entire households were asleep.
+While [Gospel (Habsora)](https://aviperera.com/gospel-habsora/) automates structural target production and [Lavender](https://aviperera.com/lavender/) automates human kill-list generation, Where’s Daddy? governs the decisive operational questions of **when and where** lethal force is unleashed. Tracking an individual fighter moving through active combat areas requires scarce persistent drone coverage, real-time human intelligence analysts, and costly precision-guided munitions. To eliminate that friction, IDF intelligence officers engineered Where’s Daddy? to monitor flagged individuals automatically until their cellular signals or family calls converged on their registered private residence, overwhelmingly at night when entire households were asleep.
 
   
     Kill-Chain Architecture Flowchart: The Domestic Strike Pipeline
@@ -171,7 +171,7 @@ Profiles individuals across Gaza as suspected junior militants, generating a rep
       Structures & Infrastructure
       
 
-#### [Gospel (Habsora)](https://aviperera.com/systems-database/gospel-habsora/)
+#### [Gospel (Habsora)](https://aviperera.com/gospel-habsora/)
 
       
 
@@ -448,7 +448,7 @@ Automated home-bombing runs on foreign-supplied ordnance and commercial cloud in
             Principle of Distinction (AP I, Art. 48 & 51(3)).
           
           
-            **[Gospel (Habsora)](https://aviperera.com/systems-database/gospel-habsora/)**
+            **[Gospel (Habsora)](https://aviperera.com/gospel-habsora/)**
             Marks buildings and “power targets” (up to 100/day).
             Throughput saturation and psychological terror targeting.
             Civilian Objects & Terror Prohibition (AP I, Art. 51(2) & 52(2)).
@@ -508,7 +508,7 @@ Across my research on [AI governance and safety](https://aviperera.com/aisafety/
 
 When a military engineers code to wait until a suspect walks into a house full of sleeping children before collapsing the roof with an unguided bomb, we are witnessing industrialised barbarism disguised as software efficiency. Any global AI treaty that leaves tracking and targeting decision-support systems unregulated is complicit in normalising algorithmic domicide and digital dehumanisation across the twenty-first century.
 
-  Avi Perera** | Explore the Gaza AI Trilogy: [Lavender](https://aviperera.com/lavender/) · [Gospel (Habsora)](https://aviperera.com/systems-database/gospel-habsora/) · [Systems Database](https://aviperera.com/systems-database/) | Read [My Story](https://aviperera.com/my-story/) & [Articles Archive](https://aviperera.com/articles/).
+  Avi Perera** | Explore the Gaza AI Trilogy: [Lavender](https://aviperera.com/lavender/) · [Gospel (Habsora)](https://aviperera.com/gospel-habsora/) · [Systems Database](https://aviperera.com/systems-database/) | Read [My Story](https://aviperera.com/my-story/) & [Articles Archive](https://aviperera.com/articles/).
 
 ## VI. Deconstructing Official Excuses & Counterarguments
 
