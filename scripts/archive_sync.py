@@ -10,8 +10,15 @@ import os
 import sys
 import json
 import html
+import random
 import re
+import shutil
+import socket
+import subprocess
+import time
+import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -20,8 +27,108 @@ if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
-WP_POSTS_API = "https://aviperera.com/wp-json/wp/v2/posts?per_page=100&_fields=id,slug,link,title,content,excerpt,date_gmt,modified_gmt"
+WP_POSTS_BASE = "https://aviperera.com/wp-json/wp/v2/posts?per_page=25&_fields=id,slug,link,title,content,excerpt,date_gmt,modified_gmt"
+RSS_FALLBACK_URL = "https://aviperera.com/feed/"
 DOCS_DIR = os.path.join(os.path.dirname(__file__), "..", "docs")
+CHROME_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
+)
+
+_ORIG_GETADDRINFO = socket.getaddrinfo
+_IPV4_PATCHED = False
+
+
+def _enable_ipv4_preferred() -> None:
+    global _IPV4_PATCHED
+    if _IPV4_PATCHED:
+        return
+
+    def _ipv4_first(host, port, family=0, type=0, proto=0, flags=0):
+        res = _ORIG_GETADDRINFO(host, port, family, type, proto, flags)
+        ipv4 = [r for r in res if r[0] == socket.AF_INET]
+        return ipv4 if ipv4 else res
+
+    socket.getaddrinfo = _ipv4_first  # type: ignore[assignment]
+    _IPV4_PATCHED = True
+
+
+def _fetch_text(url: str, accept: str = "application/json,text/xml;q=0.9,*/*;q=0.8", timeout: int = 20, retries: int = 3) -> str:
+    """Fetch URL preferring curl IPv4 HTTP/2 + Chrome UA, falling back to urllib IPv4."""
+    last_err = ""
+    if shutil.which("curl"):
+        for attempt in range(1, retries + 1):
+            cmd = [
+                "curl", "-4", "-sS", "-L", "--http2", "--compressed",
+                "--max-time", str(timeout),
+                "-H", f"User-Agent: {CHROME_UA}",
+                "-H", f"Accept: {accept}",
+                "-H", "Accept-Language: en-US,en;q=0.9",
+                "-w", "\n__HTTP_CODE__:%{http_code}",
+                url,
+            ]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 10, encoding="utf-8", errors="replace")
+                out = proc.stdout or ""
+                if "__HTTP_CODE__:" in out:
+                    body, code_str = out.rsplit("\n__HTTP_CODE__:", 1)
+                    code = int(code_str.strip() or "0")
+                    if 200 <= code < 300 and body.strip():
+                        return body
+                    last_err = f"curl HTTP {code}"
+                    if code == 404:
+                        raise RuntimeError(last_err)
+                else:
+                    last_err = (proc.stderr or f"curl rc={proc.returncode}").strip()
+            except Exception as exc:
+                last_err = str(exc)
+            if attempt < retries:
+                time.sleep(1.5 * attempt + random.uniform(0.2, 0.8))
+
+    _enable_ipv4_preferred()
+    req = urllib.request.Request(url, headers={
+        "User-Agent": CHROME_UA,
+        "Accept": accept,
+        "Accept-Language": "en-US,en;q=0.9",
+    })
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            last_err = f"urllib HTTP {e.code}"
+            if e.code == 404 or attempt == retries:
+                raise RuntimeError(last_err) from e
+        except Exception as e:
+            last_err = str(e)
+            if attempt == retries:
+                raise RuntimeError(last_err) from e
+        time.sleep(1.5 * attempt + random.uniform(0.2, 0.8))
+    raise RuntimeError(last_err or "fetch failed")
+
+
+def _parse_rss(xml_text: str) -> list:
+    root = ET.fromstring(xml_text)
+    ns = {"content": "http://purl.org/rss/1.0/modules/content/"}
+    posts = []
+    for item in root.findall(".//item"):
+        title = html.unescape((item.findtext("title") or "").strip())
+        link = (item.findtext("link") or "").strip()
+        pub_date = (item.findtext("pubDate") or "").strip()
+        desc = item.findtext("description") or ""
+        encoded = item.findtext("content:encoded", namespaces=ns) or desc
+        slug = link.rstrip("/").split("/")[-1] if link else re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        if title and link:
+            posts.append({
+                "slug": slug,
+                "link": link,
+                "title": {"rendered": title},
+                "excerpt": {"rendered": desc},
+                "content": {"rendered": encoded},
+                "date_gmt": pub_date,
+                "modified_gmt": pub_date,
+            })
+    return posts
 
 def html_to_markdown(html_text: str) -> str:
     """Converts standard HTML elements to clean markdown formatting."""
@@ -60,16 +167,41 @@ def html_to_markdown(html_text: str) -> str:
     return text
 
 def fetch_posts() -> list:
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; AviResearchArchiveBot/1.0; +https://aviperera.com)"}
+    # Tier 1: Paginated WP REST API (per_page=25 avoids Hostinger hcdn burst tarpits)
     try:
-        req = urllib.request.Request(WP_POSTS_API, headers=headers)
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            print(f"[OK] Fetched {len(data)} published articles from aviperera.com")
-            return data
+        all_posts = []
+        for page in range(1, 10):
+            url = f"{WP_POSTS_BASE}&page={page}"
+            try:
+                raw = _fetch_text(url, accept="application/json", timeout=20, retries=2)
+            except Exception as exc:
+                if page > 1 and "400" in str(exc):
+                    break
+                raise
+            batch = json.loads(raw)
+            if not isinstance(batch, list) or not batch:
+                break
+            all_posts.extend(batch)
+            if len(batch) < 25:
+                break
+            time.sleep(0.5)
+        if all_posts:
+            print(f"[OK] Tier 1 (WP REST): fetched {len(all_posts)} published articles from aviperera.com")
+            return all_posts
     except Exception as e:
-        print(f"[!] Error fetching posts: {e}")
-        return []
+        print(f"[warn] Tier 1 (WP REST) failed: {e}")
+
+    # Tier 2: RSS feed fallback
+    try:
+        xml_text = _fetch_text(RSS_FALLBACK_URL, accept="application/rss+xml,text/xml;q=0.9", timeout=20, retries=2)
+        posts = _parse_rss(xml_text)
+        if posts:
+            print(f"[OK] Tier 2 (RSS): fetched {len(posts)} published articles from /feed/")
+            return posts
+    except Exception as e:
+        print(f"[warn] Tier 2 (RSS) failed: {e}")
+
+    return []
 
 def sync_articles(posts: list):
     os.makedirs(DOCS_DIR, exist_ok=True)
@@ -116,7 +248,30 @@ source: "https://aviperera.com"
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(frontmatter)
             
-        index_entries.append({"title": title, "slug": slug, "link": link, "date": date_gmt.split("T")[0] if "T" in date_gmt else ""})
+        raw_excerpt = (p.get("excerpt") or {}).get("rendered", "")
+        excerpt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_excerpt))).strip()[:400]
+        index_entries.append({
+            "id": p.get("id"),
+            "title": title,
+            "slug": slug,
+            "link": link,
+            "date": date_gmt.split("T")[0] if "T" in date_gmt else date_gmt,
+            "excerpt": excerpt,
+            "content_html": raw_content,
+        })
+
+    # Emit machine-readable GitHub CDN mirror for downstream repos (awesome-laws, geo-sentinel, growth-automation)
+    mirror_path = os.path.join(DOCS_DIR, "posts_index.json")
+    mirror_payload = {
+        "schema_version": "1.0",
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "https://aviperera.com",
+        "count": len(index_entries),
+        "posts": index_entries,
+    }
+    with open(mirror_path, "w", encoding="utf-8") as mf:
+        json.dump(mirror_payload, mf, indent=2, ensure_ascii=False)
+    print(f"[OK] Published mirror index at {mirror_path} ({len(index_entries)} entries)")
 
     # Build master documentation index
     index_path = os.path.join(DOCS_DIR, "index.md")
@@ -150,8 +305,8 @@ def write_step_summary(entries: list):
 def main():
     posts = fetch_posts()
     if not posts:
-        print("[!] No posts retrieved.")
-        return 1
+        print("::warning::All upstream sources (WP REST, RSS) temporarily unreachable; preserving existing docs/ archive.")
+        return 0
         
     entries = sync_articles(posts)
     write_step_summary(entries)
